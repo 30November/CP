@@ -1,0 +1,5 @@
+settings.env
+quizly.db
+quizly.db-shm
+quizly.db-wal
+.venv/
