@@ -1,0 +1,197 @@
+/* Exams: admin list, results, student exam session, dashboard chart */
+.visually-hidden{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.status.closed{background:#f6e9ea;color:#a1474f}
+.app-shell[data-theme="dark"] .status.closed{background:#432a2e;color:#f0b4ba}
+
+.exam-admin-list{display:grid;grid-template-columns:minmax(0,1fr)}
+.exam-admin-row{border-bottom:1px solid #f0eff3;padding:12px 0}
+.exam-admin-row:last-child{border-bottom:0}
+.exam-admin-summary{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;min-width:0}
+.exam-admin-summary .exam-name{flex:1 1 200px;min-width:0}
+.exam-admin-meta{flex:0 1 140px;min-width:0}
+.exam-admin-meta strong{display:block;font-size:12px;color:#29273b}
+.exam-admin-meta small{display:block;font-size:10px;color:#8f8c9e;margin-top:3px}
+.exam-admin-actions{display:flex;gap:6px;flex-wrap:wrap;margin-left:auto}
+.status-select select{border:0;border-radius:4px;font:inherit;font-size:10px;font-weight:700;padding:6px 8px;cursor:pointer}
+.app-shell[data-theme="dark"] .exam-admin-row{border-color:#303948}
+.app-shell[data-theme="dark"] .exam-admin-meta strong{color:#edf2fa}
+.app-shell[data-theme="dark"] .exam-admin-meta small{color:#aab5c5}
+
+.results-scroll{overflow-x:auto;max-width:100%;margin-top:12px;border:1px solid #eeedf2;border-radius:8px}
+.results-table{width:100%;border-collapse:collapse;font-size:12px;min-width:640px}
+.results-table th{text-align:left;font-size:10px;letter-spacing:.6px;text-transform:uppercase;color:#8f8c9e;font-weight:700;padding:9px 12px;background:rgba(0,48,97,.04)}
+.results-table td{padding:10px 12px;border-top:1px solid #f0eff3;color:#29273b;vertical-align:top}
+.results-table td small{display:block;color:#8f8c9e;font-size:10px;margin-top:2px}
+.results-table .numeric{font-variant-numeric:tabular-nums}
+.results-table .has-warnings{color:#b84c45;font-weight:700}
+.results-empty{font-size:12px;color:#8f8c9e;margin:12px 0 0}
+.app-shell[data-theme="dark"] .results-scroll{border-color:#303948}
+.app-shell[data-theme="dark"] .results-table th{background:#202837;color:#aab5c5}
+.app-shell[data-theme="dark"] .results-table td{border-color:#303948;color:#e4e9f2}
+.app-shell[data-theme="dark"] .results-table td small,.app-shell[data-theme="dark"] .results-empty{color:#aab5c5}
+.app-shell[data-theme="dark"] .results-table .has-warnings{color:#f0b4ba}
+
+.exam-score{margin-left:auto;text-align:right}
+.exam-score strong{display:block;font-size:14px;color:#003061;font-variant-numeric:tabular-nums}
+.exam-score small{display:block;font-size:10px;color:#8f8c9e}
+.app-shell[data-theme="dark"] .exam-score strong{color:#9de0bd}
+
+/* Exam session. It is also the full-screen element, so it paints its own background. */
+.exam-session{background:#fff;color:#222}
+.exam-session:fullscreen{overflow-y:auto;padding:20px max(16px,calc((100vw - 1240px)/2))}
+.exam-session.locked{user-select:none;-webkit-user-select:none}
+.app-shell[data-theme="dark"] .exam-session{background:#11151d;color:#e4e9f2}
+.exam-intro,.exam-result{max-width:640px;margin:0 auto}
+.exam-intro h1,.exam-result h1{font:700 22px Manrope,sans-serif;margin:6px 0 4px;color:#29273b}
+.exam-intro p,.exam-result p{font-size:13px;color:#6f6c80}
+.exam-rules{font-size:13px;line-height:1.6;color:#3d3a4e;padding-left:18px;margin:14px 0}
+.exam-rules li{margin-bottom:6px}
+.exam-intro-actions{display:flex;gap:10px;justify-content:flex-end;margin-top:18px}
+.exam-intro-actions .cancel-button{height:35px}
+.app-shell[data-theme="dark"] :is(.exam-intro h1,.exam-result h1){color:#edf2fa}
+.app-shell[data-theme="dark"] :is(.exam-intro p,.exam-result p,.exam-rules){color:#aab5c5}
+
+.exam-timer strong{color:#003061}
+.exam-timer.low strong{color:#b84c45}
+.app-shell[data-theme="dark"] .exam-timer strong{color:#9fc4ff}
+
+.exam-warning{display:flex;align-items:center;gap:10px;justify-content:space-between;background:#fff5e5;color:#7a5414;border:1px solid #f3dfb8;border-radius:7px;padding:10px 12px;font-size:12px;margin-bottom:10px}
+.exam-warning>button:not(.primary-button){border:0;background:none;font-size:18px;color:inherit;line-height:1}
+.app-shell[data-theme="dark"] .exam-warning{background:#453925;color:#f2cf85;border-color:#5c4b2c}
+
+.exam-options{clear:both;display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.exam-option{display:flex;align-items:center;gap:9px;border:1px solid #e6e4ee;border-radius:7px;padding:10px 12px;font-size:13px;cursor:pointer;min-height:44px}
+.exam-option input{position:absolute;opacity:0;pointer-events:none}
+.exam-option b{flex:none;width:22px;height:22px;border-radius:50%;display:grid;place-items:center;font-size:11px;background:rgba(0,48,97,.08);color:#003061}
+.exam-option:hover{border-color:#9aa9c4}
+.exam-option:has(input:focus-visible){outline:2px solid #003061;outline-offset:2px}
+.exam-option.selected{border-color:#003061;background:rgba(0,48,97,.06)}
+.exam-option.selected b{background:#003061;color:#fff}
+.app-shell[data-theme="dark"] .exam-option{border-color:#3a4658;color:#d3dbe7}
+.app-shell[data-theme="dark"] .exam-option b{background:#252e3d;color:#9fc4ff}
+.app-shell[data-theme="dark"] .exam-option.selected{border-color:#9fc4ff;background:#1d2a3d}
+.app-shell[data-theme="dark"] .exam-option.selected b{background:#9fc4ff;color:#11151d}
+.app-shell[data-theme="dark"] .exam-option:has(input:focus-visible){outline-color:#9fc4ff}
+
+.exam-submit-row{display:flex;align-items:center;justify-content:flex-end;gap:10px;flex-wrap:wrap;margin:16px 0 28px;font-size:12px;color:#6f6c80}
+.exam-submit-row span{margin-right:auto}
+.exam-submit-row .cancel-button{height:35px}
+.app-shell[data-theme="dark"] .exam-submit-row{color:#aab5c5}
+
+.result-score{display:flex;align-items:baseline;gap:12px;margin:14px 0 6px}
+.result-score strong{font:800 40px Manrope,sans-serif;color:#003061;font-variant-numeric:tabular-nums}
+.result-score span{font-size:16px;color:#6f6c80;font-weight:700}
+.app-shell[data-theme="dark"] .result-score strong{color:#9fc4ff}
+
+/* Dashboard: single-series bar chart of average score per day */
+.chart-bar-slot{position:relative;height:100%;width:100%;display:flex;align-items:flex-end;justify-content:center}
+.chart-bar{width:18px;max-width:60%;min-height:3px;background:#003061;border-radius:4px 4px 0 0;z-index:1;outline:none}
+.chart-bar-slot .chart-tooltip{position:absolute;bottom:calc(var(--bar-height) + 6px);left:50%;transform:translateX(-50%);background:#302d43;color:#fff;font-size:10px;line-height:1.4;padding:5px 7px;border-radius:5px;white-space:nowrap;opacity:0;pointer-events:none;transition:opacity .12s;z-index:2}
+.chart-bar-slot:hover .chart-tooltip,.chart-bar:focus-visible+.chart-tooltip{opacity:1}
+.chart-bar:focus-visible{box-shadow:0 0 0 2px #fff,0 0 0 4px #003061}
+.chart-empty{position:absolute;inset:0;display:grid;place-items:center;font-size:12px;color:#8f8c9e;z-index:1}
+.chart-caption{font-size:10px;color:#8f8c9e}
+.app-shell[data-theme="dark"] .chart-bar{background:#7fb0f5}
+.app-shell[data-theme="dark"] .chart-bar:focus-visible{box-shadow:0 0 0 2px #1b222e,0 0 0 4px #7fb0f5}
+.app-shell[data-theme="dark"] :is(.chart-empty,.chart-caption){color:#aab5c5}
+.activity-empty{font-size:12px;color:#8f8c9e;padding:18px 0}
+
+@media(max-width:700px){
+  .exam-options{grid-template-columns:1fr}
+  .exam-intro-actions{flex-direction:column-reverse}
+}
+
+/* Dark-mode contrast for shared elements that had no dark colors */
+.app-shell[data-theme="dark"] .exam-symbol{background:#252e3d;color:#c0cada}
+.app-shell[data-theme="dark"] :is(.stat-delta,.people-heading p){color:#aab5c5}
+.app-shell[data-theme="dark"] .nav-label{color:#8793a5}
+.app-shell[data-theme="dark"] .profile{background:transparent}
+
+/* Two-column exam: numbered palette on the left, question and actions on the right */
+/* The session fills the screen while in full screen; columns follow the session's own width, not the window's */
+.exam-session{container:exam / inline-size}
+.exam-session.is-fullscreen{position:fixed;inset:0;z-index:20;overflow-y:auto;padding:16px max(16px,calc((100vw - 1320px)/2));display:flex;flex-direction:column}
+/* In full screen both columns stretch to the screen height */
+.exam-session.is-fullscreen .exam-layout{flex:1;align-items:stretch}
+.exam-layout{display:grid;grid-template-columns:250px minmax(0,1fr);gap:16px;align-items:start}
+.question-pane{min-width:0;display:flex;flex-direction:column;border:1px solid #eeedf2;border-radius:10px;padding:18px 22px;background:#fff}
+.question-pane-head{display:flex;justify-content:space-between;align-items:center;gap:16px;padding-bottom:12px;margin-bottom:16px;border-bottom:1px solid #f0eff3}
+.question-pane-title{flex:none;max-width:55%}
+.question-pane-head strong{display:block;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.question-pane-head small{display:block;font-size:11px;color:#8f8c9e;margin-top:3px;white-space:nowrap}
+.save-state{flex:1;min-width:0;font-size:11px;color:#2f7d58;font-weight:700;text-align:right;line-height:1.4}
+.exam-question{border:0;margin:0;padding:0;min-width:0}
+.exam-question legend{display:flex;align-items:center;gap:8px;padding:0;margin-bottom:10px}
+.exam-question legend .question-number{font-size:11px;border-radius:5px;padding:4px 8px}
+.review-badge{font-size:11px;font-weight:700;color:#6b46c1;background:#efe9fb;border-radius:5px;padding:4px 8px}
+.question-prompt{font-size:16px;font-weight:600;line-height:1.5;margin:0 0 14px;color:#1d1b29}
+.unsaved-note{font-size:12px;color:#8a5a12;margin:10px 0 0}
+.exam-footer{margin-top:auto;padding-top:18px}
+.exam-footer .exam-submit-row{margin:0 0 12px}
+/* All four buttons on one row; operations on the left, Submit at the far right */
+.exam-actions{display:flex;gap:8px;padding-top:14px;border-top:1px solid #f0eff3}
+.exam-button{flex:1 1 0;min-width:0;border:2px solid transparent;border-radius:7px;padding:6px 10px;min-height:42px;font-size:13px;line-height:1.2;font-weight:700;color:#fff;cursor:pointer}
+.exam-button:focus-visible{outline:2px solid #003061;outline-offset:2px}
+.exam-button.save{background:#1f9254}
+.exam-button.mark{background:#6b46c1}
+.exam-button.unmark{background:#fff;color:#6b46c1;border-color:#6b46c1}
+.exam-button.unmark:disabled{opacity:.45;cursor:not-allowed}
+.exam-button.submit{flex:0 0 auto;background:#003061;margin-left:auto;padding:6px 22px}
+.fullscreen-guard{min-height:280px;display:grid;place-items:center;align-content:center;gap:8px;text-align:center;border:2px dashed #e1c27a;border-radius:10px;background:#fff9ec;padding:24px}
+.fullscreen-guard strong{font-size:16px}
+.fullscreen-guard p{font-size:13px;margin:0 0 6px;color:#6f6c80}
+
+.palette{position:sticky;top:12px;display:flex;flex-direction:column;min-width:0;border:1px solid #eeedf2;border-radius:10px;padding:14px;background:#fff}
+.exam-session.is-fullscreen .palette{position:static}
+.palette-title{margin:0 0 10px;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.6px;color:#8f8c9e}
+.palette-stats{display:flex;justify-content:space-between;gap:10px;padding-bottom:12px;margin-bottom:12px;border-bottom:1px solid #f0eff3}
+.palette-stats span{min-width:0}
+.palette-stats strong{display:block;font-size:20px;font-variant-numeric:tabular-nums}
+.palette-stats small{display:block;font-size:10px;color:#8f8c9e;text-transform:uppercase;letter-spacing:.5px}
+.palette-stats .has-warnings strong{color:#b84c45}
+.palette-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;align-content:start;padding-bottom:14px}
+.palette-btn{position:relative;height:40px;border:1px solid transparent;font-size:13px;font-weight:700;font-variant-numeric:tabular-nums;cursor:pointer;display:grid;place-items:center}
+/* Each status has its own colour AND shape, so it reads without relying on colour alone */
+.palette-btn.not-visited{background:#eef0f4;color:#3f4552;border-color:#cfd4dd;border-radius:6px}
+.palette-btn.not-answered{background:#c9372c;color:#fff;border-radius:6px 6px 18px 18px}
+.palette-btn.answered{background:#1f9254;color:#fff;border-radius:18px 18px 6px 6px}
+.palette-btn.marked{background:#6b46c1;color:#fff;border-radius:50%}
+.palette-btn.current{outline:3px solid #003061;outline-offset:2px}
+.palette-btn:focus-visible{outline:3px solid #f2a900;outline-offset:2px}
+.palette-legend{list-style:none;margin:auto 0 0;padding:12px 0 0;border-top:1px solid #f0eff3;display:grid;gap:8px;font-size:12px;color:#3d3a4e}
+.palette-legend li{display:flex;align-items:center;gap:9px}
+.palette-btn.sample{width:30px;height:26px;flex:none;font-size:11px;cursor:default}
+.palette-btn.sample.marked{width:26px}
+
+.app-shell[data-theme="dark"] :is(.question-pane,.palette){background:#1b222e;border-color:#303948}
+.app-shell[data-theme="dark"] :is(.question-pane-head,.exam-actions,.palette-stats,.palette-legend){border-color:#303948}
+.app-shell[data-theme="dark"] .question-prompt{color:#edf2fa}
+.app-shell[data-theme="dark"] :is(.question-pane-head small,.palette-title,.palette-stats small,.palette-legend,.fullscreen-guard p){color:#aab5c5}
+.app-shell[data-theme="dark"] .save-state{color:#9de0bd}
+.app-shell[data-theme="dark"] .review-badge{background:#2d2445;color:#c9b6f5}
+.app-shell[data-theme="dark"] .exam-button.unmark{background:transparent;color:#c9b6f5;border-color:#a98be8}
+.app-shell[data-theme="dark"] .palette-btn.not-visited{background:#2a3240;color:#d3dbe7;border-color:#3a4658}
+.app-shell[data-theme="dark"] .palette-btn.current{outline-color:#9fc4ff}
+.app-shell[data-theme="dark"] .palette-stats .has-warnings strong{color:#f0b4ba}
+.app-shell[data-theme="dark"] .fullscreen-guard{background:#2a2518;border-color:#6b5a2e}
+.app-shell[data-theme="dark"] .unsaved-note{color:#f2cf85}
+
+@container exam (max-width:760px){
+  .exam-layout{grid-template-columns:minmax(0,1fr)}
+  .exam-session.is-fullscreen .exam-layout{align-items:start}
+  .palette{position:static}
+  .palette-title{display:none}
+  .palette-grid{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:42px;overflow-x:auto;padding:4px 4px 8px}
+  .palette-legend{grid-template-columns:1fr 1fr;margin-top:12px}
+  .question-pane{padding:16px}
+  .question-pane-head{flex-wrap:wrap}
+  .question-pane-title{max-width:100%}
+  .save-state{flex-basis:100%;text-align:left}
+  .exam-actions{flex-wrap:wrap}
+  .exam-button{flex:1 1 calc(50% - 8px)}
+  .exam-button.submit{flex:1 1 100%;margin-left:0}
+}
+
+.results-export{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-top:12px;font-size:12px;color:#6f6c80}
+.results-export .outline-button{height:34px;padding:0 14px;border-radius:6px;font-size:12px}
+.app-shell[data-theme="dark"] .results-export{color:#aab5c5}
