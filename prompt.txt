@@ -1,0 +1,1 @@
+Initialize this project: create a Python virtual environment in backend/.venv, install backend/requirements.txt, create backend/settings.env from settings.example.env, initialize the SQLite database, then install frontend dependencies and start both servers.

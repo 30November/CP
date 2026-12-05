@@ -485,7 +485,7 @@ def profile_by_email(email):
 # ---------- sign-in ----------
 # Everyone (admin, professor, student) signs in with Google. The Google account's email is looked up in people,
 # and the role stored there decides the workspace; only people the admin added can enter. No passwords.
-CONFIG_PATH = Path(os.environ.get("QUIZLY_SETTINGS_FILE") or Path(__file__).with_name("settings.env"))
+# CONFIG_PATH = Path(os.environ.get("QUIZLY_SETTINGS_FILE") or Path(__file__).with_name("settings.env"))
 
 
 class GoogleSignInIn(BaseModel):
@@ -499,13 +499,13 @@ def read_config():
     variables QUIZLY_GOOGLE_CLIENT_ID and QUIZLY_ADMIN_EMAILS override the file. Read on every use, so edits apply
     without a restart."""
     values = {}
-    try:
-        for line in CONFIG_PATH.read_text(encoding="utf-8-sig").splitlines():
-            key, sep, value = line.partition("=")
-            if sep and not key.strip().startswith("#"):
-                values[key.strip().upper()] = value.strip().strip('"').strip("'")
-    except FileNotFoundError:
-        pass
+    # try:
+    #     for line in CONFIG_PATH.read_text(encoding="utf-8-sig").splitlines():
+    #         key, sep, value = line.partition("=")
+    #         if sep and not key.strip().startswith("#"):
+    #             values[key.strip().upper()] = value.strip().strip('"').strip("'")
+    # except FileNotFoundError:
+    #     pass
     # client_id = os.environ.get("QUIZLY_GOOGLE_CLIENT_ID", values.get("GOOGLE_CLIENT_ID", "")).strip()
     # admins = os.environ.get("QUIZLY_ADMIN_EMAILS", values.get("ADMIN_EMAILS", ""))
     return {"google_client_id": "1030641731255-dp58gqq3a5n75ig5vhhlnqodf4dc25ej.apps.googleusercontent.com", "admin_emails": ["backenddeveloperformyprojectus@gmail.com"]}
