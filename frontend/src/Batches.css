@@ -1,0 +1,84 @@
+/* Batches and semesters (System config) */
+.batch-settings{margin-top:18px}
+.batch-form{grid-template-columns:minmax(0,1fr) minmax(0,1fr) auto}
+.batch-form select{height:38px;border:1px solid rgba(0,48,97,.2);border-radius:6px;background:#fff;padding:0 10px;color:#000;font-size:13px;width:100%}
+.batch-list{display:grid;margin-top:8px}
+.batch-row{display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px;padding:14px 0;border-top:1px solid #f0eff3}
+.batch-name{flex:0 0 110px;min-width:0}
+.batch-name strong{display:block;font:700 16px Manrope,sans-serif;color:#29273b;font-variant-numeric:tabular-nums}
+.batch-name small,.batch-progress small{display:block;font-size:10px;color:#8f8c9e;margin-top:3px}
+.batch-progress{flex:1 1 160px;min-width:0}
+.batch-semester{display:block;font-size:12px;font-weight:700;color:#29273b;margin-bottom:6px}
+.semester-meter{display:flex;gap:3px;max-width:260px}
+.semester-meter i{flex:1;height:6px;border-radius:3px;background:rgba(0,48,97,.1)}
+.semester-meter i.done{background:#003061}
+.batch-actions{display:flex;align-items:center;gap:8px;margin-left:auto}
+.batch-actions .primary-button{white-space:nowrap}
+.batch-dialog p{font-size:13px;line-height:1.55}
+.batch-dialog code{font-size:12px;background:rgba(0,48,97,.08);padding:1px 5px;border-radius:4px;user-select:all}
+.batch-filter select{height:34px;border:1px solid rgba(0,48,97,.2);border-radius:6px;background:#fff;padding:0 8px;font-size:12px;color:#222;max-width:100%}
+.app-shell[data-theme="dark"] .batch-row{border-color:#303948}
+.app-shell[data-theme="dark"] :is(.batch-name strong,.batch-semester){color:#edf2fa}
+.app-shell[data-theme="dark"] :is(.batch-name small,.batch-progress small){color:#aab5c5}
+.app-shell[data-theme="dark"] .semester-meter i{background:#303948}
+.app-shell[data-theme="dark"] .semester-meter i.done{background:#7fb0f5}
+.app-shell[data-theme="dark"] .batch-dialog code{background:#252e3d;color:#edf2fa}
+.app-shell[data-theme="dark"] :is(.batch-filter select,.batch-form select){background:#141a23;border-color:#3a4658;color:#edf2fa}
+@media(max-width:700px){
+  .batch-form{grid-template-columns:1fr}
+  .batch-name{flex-basis:100%}
+  .batch-actions{margin-left:0}
+}
+.status.completed{background:#e9f7ef;color:#2f7d58}
+.app-shell[data-theme="dark"] .status.completed{background:#203a33;color:#9de0bd}
+
+/* Students page: search, batch filter, row actions, edit dialog */
+.student-toolbar{display:flex;flex-wrap:wrap;gap:10px;padding:12px 0 4px}
+.student-search{flex:1 1 240px;min-width:0;display:flex;align-items:center;gap:8px;height:34px;border:1px solid rgba(0,48,97,.2);border-radius:6px;background:#fff;padding:0 10px;color:#8f8c9e}
+.student-search:focus-within{outline:2px solid #003061;outline-offset:1px}
+.student-search input{flex:1;min-width:0;border:0;outline:0;background:none;font-size:13px;color:#000}
+.person-actions{display:flex;gap:2px;margin-left:auto}
+.person-actions .person-remove{margin-left:0}
+.student-editor-note{font-size:12px;line-height:1.5;background:rgba(0,48,97,.06);border-radius:6px;padding:9px 11px;margin:4px 0 10px}
+.app-shell[data-theme="dark"] .student-search{background:#141a23;border-color:#3a4658;color:#aab5c5}
+.app-shell[data-theme="dark"] .student-search:focus-within{outline-color:#9fc4ff}
+.app-shell[data-theme="dark"] .student-search input{color:#edf2fa}
+.app-shell[data-theme="dark"] .student-editor-note{background:#1d2a3d;color:#d3dbe7}
+/* Rows: let the text columns shrink so the actions stay inside the panel */
+.people-list .person-row .person-department,.people-list .person-row .person-cohort{flex:1 1 120px;min-width:0}
+.person-actions{flex:none}
+.app-shell[data-theme="dark"] :is(.person-avatar,.profile-avatar,.top-avatar,.student-summary-icon){background:#252e3d;color:#c0cada}
+@media(max-width:560px){
+  .people-list .person-row .person-department,.people-list .person-row .person-cohort{flex-basis:calc(100% - 39px)}
+}
+
+/* Students page: heading buttons and bulk import */
+.heading-actions{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}
+.student-import{margin-bottom:16px}
+.student-import-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+.student-import-head h2{font:700 18px Manrope,sans-serif;margin:0 0 4px;color:#000}
+.student-import-head p{font-size:13px;margin:0;color:#222;line-height:1.5}
+.student-import-head .cancel-button{height:32px;flex:none}
+.import-steps{margin:14px 0 6px;padding-left:20px;display:grid;gap:12px;font-size:13px;color:#222}
+.import-steps li>strong{display:block;margin-bottom:4px}
+.import-steps li>span{display:block;margin-bottom:6px;color:#555}
+.import-steps .outline-button{height:34px;padding:0 12px;border-radius:6px;font-size:12px}
+.import-values{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;margin:4px 0 0;font-size:12px}
+.import-values dt{font-weight:700;font-family:ui-monospace,Consolas,monospace}
+.import-values dd{margin:0;color:#555;overflow-wrap:anywhere}
+.import-file input{font-size:12px;max-width:100%}
+.import-preview p{font-size:12px;margin:12px 0 0}
+.import-empty{color:#b84c45;font-style:italic}
+.import-errors{list-style:none;margin:10px 0 0;padding:0;max-height:260px;overflow-y:auto;border:1px solid #f6d6d3;border-radius:6px}
+.import-errors li{display:flex;gap:10px;padding:8px 10px;font-size:12px;color:#7a2f2a;border-top:1px solid #f6d6d3}
+.import-errors li:first-child{border-top:0}
+.import-errors strong{flex:none;min-width:58px}
+.student-import-actions{display:flex;justify-content:flex-end;margin-top:12px}
+.app-shell[data-theme="dark"] :is(.student-import-head h2){color:#edf2fa}
+.app-shell[data-theme="dark"] :is(.student-import-head p,.import-steps,.import-preview p){color:#d3dbe7}
+.app-shell[data-theme="dark"] :is(.import-steps li>span,.import-values dd){color:#aab5c5}
+.app-shell[data-theme="dark"] .import-errors{border-color:#5c3a3a}
+.app-shell[data-theme="dark"] .import-errors li{color:#f0b4ba;border-color:#5c3a3a}
+.student-toolbar .batch-filter{flex:0 1 auto;min-width:0}
+.clear-filters{align-self:center}
+.people-list.is-loading{opacity:.55;transition:opacity .15s}

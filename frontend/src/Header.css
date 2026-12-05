@@ -1,0 +1,52 @@
+/* Header: notifications bell and profile menu */
+.header-menu{position:relative}
+.notification-bell{position:relative;display:grid;place-items:center;width:36px;height:36px;border-radius:8px;color:#003061}
+.notification-bell:hover,.top-avatar:hover{background:rgba(0,48,97,.06)}
+.notification-count{position:absolute;top:2px;right:0;min-width:17px;height:17px;padding:0 4px;border-radius:9px;background:#c9372c;color:#fff;font-size:10px;line-height:17px;font-weight:700;text-align:center}
+.top-avatar{border:0;cursor:pointer}
+.top-avatar:focus-visible,.notification-bell:focus-visible{outline:2px solid #003061;outline-offset:2px}
+.header-popover{position:absolute;right:0;top:calc(100% + 8px);z-index:30;width:min(340px,calc(100vw - 32px));background:#fff;border:1px solid #e6e4ee;border-radius:10px;box-shadow:0 14px 40px rgba(16,24,40,.16);color:#222}
+.notifications-panel header{display:flex;justify-content:space-between;align-items:baseline;padding:12px 14px;border-bottom:1px solid #f0eff3}
+.notifications-panel header strong{font-size:14px}
+.notifications-panel header small{font-size:11px;color:#8f8c9e}
+.notifications-panel ul{list-style:none;margin:0;padding:4px;max-height:360px;overflow-y:auto}
+.notification-item{display:flex;gap:10px;align-items:flex-start;width:100%;text-align:left;border:0;background:none;border-radius:8px;padding:9px 10px;cursor:pointer;color:inherit}
+.notification-item:hover,.notification-item:focus-visible{background:rgba(0,48,97,.06);outline:none}
+.notification-icon{flex:none;width:24px;height:24px;border-radius:50%;display:grid;place-items:center;font-size:11px;font-weight:800;background:#e9f7ef;color:#1f9254}
+.notification-item.auto-submit .notification-icon{background:#fdeceb;color:#c9372c}
+.notification-item.exam-live .notification-icon,.notification-item.exam-open .notification-icon{background:#e8f0fa;color:#003061}
+.notification-copy{flex:1;min-width:0}
+.notification-copy strong{display:block;font-size:13px}
+.notification-copy small{display:block;font-size:11px;color:#6f6c80;margin-top:2px;overflow-wrap:anywhere}
+.notification-item time{flex:none;font-size:10px;color:#8f8c9e;white-space:nowrap}
+.popover-empty{margin:0;padding:18px 14px;font-size:13px;color:#6f6c80}
+
+.profile-panel{width:min(280px,calc(100vw - 32px));padding:6px}
+.profile-card{display:flex;gap:11px;align-items:center;padding:10px 8px 12px;border-bottom:1px solid #f0eff3;margin-bottom:4px}
+.profile-card-avatar{flex:none;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:rgba(0,66,135,.11);color:#003061;font-weight:700;font-size:14px}
+.profile-card div{min-width:0}
+.profile-card strong{display:block;font-size:14px}
+.profile-card small{display:block;font-size:12px;color:#6f6c80;overflow-wrap:anywhere}
+.role-chip{display:inline-block;margin-top:5px;font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.5px;background:rgba(0,48,97,.08);color:#003061;border-radius:5px;padding:2px 7px}
+.profile-row{display:flex;justify-content:space-between;align-items:center;width:100%;border:0;background:none;border-radius:7px;padding:10px 8px;font-size:13px;color:inherit;cursor:pointer}
+.profile-row:hover,.profile-row:focus-visible{background:rgba(0,48,97,.06);outline:none}
+.profile-row.sign-out{color:#b84c45;font-weight:700}
+.switch{width:34px;height:20px;border-radius:10px;background:#cfd4dd;position:relative;transition:background .15s}
+.switch i{position:absolute;top:2px;left:2px;width:16px;height:16px;border-radius:50%;background:#fff;transition:transform .15s}
+.switch.on{background:#003061}
+.switch.on i{transform:translateX(14px)}
+
+.app-shell[data-theme="dark"] .header-popover{background:#1b222e;border-color:#303948;color:#e4e9f2;box-shadow:0 14px 40px rgba(0,0,0,.45)}
+.app-shell[data-theme="dark"] :is(.notifications-panel header,.profile-card){border-color:#303948}
+.app-shell[data-theme="dark"] :is(.notification-copy small,.popover-empty,.profile-card small,.notifications-panel header small,.notification-item time){color:#aab5c5}
+.app-shell[data-theme="dark"] :is(.notification-item:hover,.notification-item:focus-visible,.profile-row:hover,.profile-row:focus-visible,.notification-bell:hover,.top-avatar:hover){background:#252e3d}
+.app-shell[data-theme="dark"] .notification-bell{color:#c0cada}
+.app-shell[data-theme="dark"] .role-chip{background:#252e3d;color:#9fc4ff}
+.app-shell[data-theme="dark"] .profile-card-avatar{background:#252e3d;color:#c0cada}
+.app-shell[data-theme="dark"] .profile-row.sign-out{color:#f0b4ba}
+.app-shell[data-theme="dark"] .switch.on{background:#7fb0f5}
+.app-shell[data-theme="dark"] .notification-item.auto-submit .notification-icon{background:#432a2e;color:#f0b4ba}
+.app-shell[data-theme="dark"] :is(.notification-item.exam-live,.notification-item.exam-open) .notification-icon{background:#1d2a3d;color:#9fc4ff}
+@media(max-width:560px){
+  .header-popover{position:fixed;left:12px;right:12px;top:60px;width:auto}
+}
