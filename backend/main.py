@@ -506,9 +506,10 @@ def read_config():
                 values[key.strip().upper()] = value.strip().strip('"').strip("'")
     except FileNotFoundError:
         pass
-    client_id = os.environ.get("QUIZLY_GOOGLE_CLIENT_ID", values.get("GOOGLE_CLIENT_ID", "")).strip()
-    admins = os.environ.get("QUIZLY_ADMIN_EMAILS", values.get("ADMIN_EMAILS", ""))
-    return {"google_client_id": client_id, "admin_emails": [email.lower() for email in re.split(r"[,;\s]+", admins) if email]}
+    # client_id = os.environ.get("QUIZLY_GOOGLE_CLIENT_ID", values.get("GOOGLE_CLIENT_ID", "")).strip()
+    # admins = os.environ.get("QUIZLY_ADMIN_EMAILS", values.get("ADMIN_EMAILS", ""))
+    return {"google_client_id": "1030641731255-dp58gqq3a5n75ig5vhhlnqodf4dc25ej.apps.googleusercontent.com", "admin_emails": ["backenddeveloperformyprojectus@gmail.com"]}
+    # return {"google_client_id": client_id, "admin_emails": [email.lower() for email in re.split(r"[,;\s]+", admins) if email]}
 
 
 def ensure_config_admins():
