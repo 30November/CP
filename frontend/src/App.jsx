@@ -13,7 +13,7 @@ const professorMenu = ['Overview', 'Exams', 'Question bank', 'View']
 const studentMenu = ['Overview', 'My exams']
 const questionCsvTemplate = 'Question,Ans,Other 1,Other 2,Other 3\r\n'
 
-// How long Google's sign-out pop-up stays open before Quizly closes it (enough for Google to clear its cookies).
+// How long Google's sign-out pop-up stays open before Questor closes it (enough for Google to clear its cookies).
 const GOOGLE_SIGNOUT_MS = 3000
 
 // Signing in stores the session and reloads, so the workspace starts from a clean page (no Google script left behind).
@@ -78,18 +78,18 @@ function SignIn() {
   useEffect(() => {
     api.get('/auth/config').then(({ data }) => setConfig(data)).catch(() => setConfig({ google_ready: false, unreachable: true }))
   }, [])
-  return <main className="login-screen"><div className="login-brand"><span className="brand-mark"><span /></span><span>quizly<span className="brand-dot">.</span><small>ASSESSMENT PORTAL</small></span></div>
+  return <main className="login-screen"><div className="login-brand"><span className="brand-mark"><span /></span><span>Questor<small>ASSESSMENT PORTAL</small></span></div>
     <div className="login-card">
       <div className="login-eyebrow">NORTHBRIDGE INSTITUTE</div>
       <h1>Welcome back</h1>
-      <p>Sign in with your Google account. Your email must be added to Quizly by the admin first.</p>
+      <p>Sign in with your Google account. Your email must be added to Questor by the admin first.</p>
       {reason && <div className="signin-note signout-reason" role="status">{reason}</div>}
       {!config ? <small className="demo-login-note">Loading…</small>
         : config.google_ready ? <GoogleSignIn clientId={config.google_client_id} />
         : <div className="signin-note">{config.unreachable ? 'The server is not reachable. Start the backend API, then reload.' : 'Google sign-in is not set up yet. Put the Google client ID in backend/settings.env (GOOGLE_CLIENT_ID=…), then reload this page.'}</div>}
       <small className="demo-login-note">On a shared computer, always sign out when you finish: it also signs this browser out of Google for the next person.</small>
     </div>
-    <div className="login-footer">Quizly · College assessment portal</div></main>
+    <div className="login-footer">Questor · College assessment portal</div></main>
 }
 
 function ProfessorAdmin() {
@@ -446,7 +446,7 @@ function ProfessorWorkspace({ settings, announce, user }) {
   const unfinishedSet = setNumbers.find(number => countOf(number) < perSet)
   const remaining = perSet - questions.length
   return <section className="workspace-page"><div className="page-heading"><div><div className="eyebrow">PROFESSOR WORKSPACE</div><h1>Question bank</h1><p>Search by subject code and manage your own question sets.</p></div><button className="primary-button" disabled={!subjectId || atLimit} onClick={() => { setEditing(null); setDraft(emptyQuestion); setQuestionModal(true) }}>＋ Add question</button></div>
-    <div className="question-controls"><label>Find subject by code<input className="subject-code-search" value={subjectSearch} onChange={event => setSubjectSearch(event.target.value)} placeholder="Search code, e.g. CS301" /></label><label>Subject<select value={subjectId} onChange={event => { setSubjectId(event.target.value); setSetNumber(1) }}><option value="">Select subject</option>{filteredSubjects.map(subject => <option key={subject.id} value={subject.id}>{subject.code} · {subject.name}</option>)}</select></label><div className="bulk-question-tools"><label className={`outline-button bulk-question-upload ${!subjectId || atLimit || importing ? 'disabled' : ''}`}><input ref={csvInput} type="file" accept=".csv,text/csv" onChange={importCsv} disabled={!subjectId || atLimit || importing} />{importing ? 'Uploading…' : 'Upload bulk questions'}</label><a className="outline-button" href={`data:text/csv;charset=utf-8,${encodeURIComponent(questionCsvTemplate)}`} download="quizly-question-template.csv">Download CSV format</a><button type="button" className="outline-button" disabled={!selectedSubject} onClick={copyAiPrompt}>Copy AI prompt</button></div></div>
+    <div className="question-controls"><label>Find subject by code<input className="subject-code-search" value={subjectSearch} onChange={event => setSubjectSearch(event.target.value)} placeholder="Search code, e.g. CS301" /></label><label>Subject<select value={subjectId} onChange={event => { setSubjectId(event.target.value); setSetNumber(1) }}><option value="">Select subject</option>{filteredSubjects.map(subject => <option key={subject.id} value={subject.id}>{subject.code} · {subject.name}</option>)}</select></label><div className="bulk-question-tools"><label className={`outline-button bulk-question-upload ${!subjectId || atLimit || importing ? 'disabled' : ''}`}><input ref={csvInput} type="file" accept=".csv,text/csv" onChange={importCsv} disabled={!subjectId || atLimit || importing} />{importing ? 'Uploading…' : 'Upload bulk questions'}</label><a className="outline-button" href={`data:text/csv;charset=utf-8,${encodeURIComponent(questionCsvTemplate)}`} download="questor-question-template.csv">Download CSV format</a><button type="button" className="outline-button" disabled={!selectedSubject} onClick={copyAiPrompt}>Copy AI prompt</button></div></div>
     {subjectId && <p className="bulk-question-hint">CSV columns: Question, Ans (correct answer), Other 1, Other 2, Other 3. The selected subject and set are used for import.</p>}
     {error && <div className="inline-error">{error}</div>}
     <section className="panel question-panel"><div className="question-panel-head"><div><h2>{selectedSubject ? `${selectedSubject.code} - ${selectedSubject.name}` : 'Choose a subject'}</h2><p>{selectedSubject?.department || 'Choose a subject to view your sets'}</p></div><span className="question-limit">{questions.length} / {settings.max_questions_per_set} questions</span></div><p className="set-guidance">Your sets are separate from other professors contributing to this subject. Each set needs exactly {perSet} questions before it can be given in an exam; finish a set before starting the next one.</p>
@@ -557,12 +557,12 @@ function App() {
   const refreshDashboard = () => setDashboardVersion(value => value + 1)
   const today = new Date()
   const greeting = today.getHours() < 12 ? 'Good morning' : today.getHours() < 17 ? 'Good afternoon' : 'Good evening'
-  // Sign out of Quizly, then out of Google too, so the next person on a shared computer can't reuse this account.
-  // Google's sign-out runs in a small pop-up that Quizly closes again, so this tab goes straight back to sign-in.
+  // Sign out of Questor, then out of Google too, so the next person on a shared computer can't reuse this account.
+  // Google's sign-out runs in a small pop-up that Questor closes again, so this tab goes straight back to sign-in.
   // The pop-up is opened right in the click (browsers block pop-ups opened later). If it is blocked anyway, the
-  // whole tab goes through Google's sign-out instead; Google then shows a link back to Quizly.
+  // whole tab goes through Google's sign-out instead; Google then shows a link back to Questor.
   const logout = () => {
-    const popup = window.open('https://accounts.google.com/Logout', 'quizly-google-signout', 'width=480,height=560')
+    const popup = window.open('https://accounts.google.com/Logout', 'questor-google-signout', 'width=480,height=560')
     api.post('/auth/logout').catch(() => {}).finally(() => {
       clearSession()
       if (!popup) {
@@ -577,7 +577,7 @@ function App() {
 
   return <div className="app-shell" data-theme={theme}>
     <aside className="sidebar">
-      <a className="brand" href="#overview"><span className="brand-mark"><span /></span><span>quizly<span className="brand-dot">.</span><small>ASSESSMENT PORTAL</small></span></a>
+      <a className="brand" href="#overview"><span className="brand-mark"><span /></span><span>Questor<small>ASSESSMENT PORTAL</small></span></a>
       <div className="nav-label">MENU</div>
       <nav>{(role === 'admin' ? adminMenu : role === 'professor' ? professorMenu : studentMenu).map(label => <button key={label} className={`nav-item ${section === label ? 'selected' : ''}`} onClick={() => setSection(label)}><span className="nav-icon">{icons[label] || (label === 'Question bank' ? '◉' : label === 'My exams' ? '▤' : '⚙')}</span>{label}{label === 'Exams' && role === 'admin' && <span className="nav-count">{data.exams.length}</span>}</button>)}</nav>
       <div className="sidebar-bottom"><button className="profile" onClick={logout} title="Sign out"><span className="profile-avatar">{initials(user.name)}</span><span><strong>{user.name}</strong><small>{role} · Sign out</small></span><b>↗</b></button></div>
@@ -599,7 +599,7 @@ function App() {
         </section>
         <section className="bottom-grid"><article className="panel performance-panel"><div className="panel-heading"><div><h2>Performance overview</h2><p>Average score of submitted attempts, last 7 days</p></div></div><div className="chart"><div className="chart-y"><span>100%</span><span>75%</span><span>50%</span><span>25%</span><span>0%</span></div><div className="chart-body"><div className="grid-lines"><i/><i/><i/><i/><i/></div>{!hasScores && <div className="chart-empty">No exams submitted in the last 7 days</div>}<div className="chart-columns">{data.performance.map(day => <div className="chart-day" key={day.date}><div className="chart-bar-slot" style={{ '--bar-height': `${day.average ?? 0}%` }}>{day.submissions > 0 && <><i className="chart-bar" tabIndex={0} style={{ height: `${day.average}%` }} aria-label={`${day.day}: average ${day.average}% from ${day.submissions} submitted`} /><span className="chart-tooltip" role="tooltip">{day.average}% average · {day.submissions} submitted</span></>}</div><span>{day.day}</span></div>)}</div></div></div><div className="chart-legend"><span className="chart-caption">Hover or focus a bar to see the number of submissions.</span></div></article>
           <article className="panel quick-panel"><div className="panel-heading"><div><h2>Quick actions</h2><p>Shortcuts to get things done</p></div></div><div className="quick-actions">{role === 'admin' && <button onClick={() => setModal(true)}><span className="quick-icon quick-violet">＋</span><span><strong>Create an exam</strong><small>Set up a new assessment</small></span><b>→</b></button>}<button onClick={() => setSection(role === 'admin' ? 'Questions' : 'Question bank')}><span className="quick-icon quick-orange">◉</span><span><strong>{role === 'admin' ? 'Review questions' : 'Add questions'}</strong><small>{role === 'admin' ? 'Browse every question set' : 'Grow your question bank'}</small></span><b>→</b></button>{role === 'admin' && <button onClick={() => setSection('Students')}><span className="quick-icon quick-blue">♙</span><span><strong>Manage students</strong><small>View and organize students</small></span><b>→</b></button>}</div></article></section>
-        <footer>© 2026 Quizly <span>·</span> Built for better learning <span className="footer-right">Need help? <a href="mailto:support@quizly.edu">Contact support</a></span></footer>
+        <footer>© 2026 Questor <span>·</span> Built for better learning <span className="footer-right">Need help? <a href="mailto:support@quizly.edu">Contact support</a></span></footer>
       </>}</div>
     </main>
     {notice && <div className="toast">✓ &nbsp;{notice}</div>}
